@@ -30,8 +30,10 @@ project:
     orthogonality; a support lemma for nonnegative functionals, by induction on the number of
     systems, shows that product effects go to product effects. Searches on 6 and 12 December
     2026 found no earlier statement of the theorem for the intermediate composites; that is a
-    search result, and no one working in the field has yet confirmed it. The theorem and proof
-    are first presented in this repository.
+    search result, and no one working in the field has yet confirmed it. The proof adapts the
+    author's proof of the two-outcome case (boxworld-composites-lean, Palomar
+    PALOMAR-2026-12-07-000045); the extension to more than two outcomes is first presented in
+    this repository.
   authors:
     - "Zayn Blore"
   license: "Apache-2.0"
@@ -46,19 +48,24 @@ classification:
   msc2020: ["81P16", "52B15"]
 
 sources:
-  - title: "Reversible maps of composites of boxworld systems with any number of outcomes (this repository)"
+  - title: "Reversible maps of composites of two-outcome boxworld systems"
     authors:
       - "Zayn Blore"
-    id: "https://github.com/zblore/boxworld-k-outcomes-lean"
-    type: "original-proof"
-    location: "README.md, sections 'The statements' and 'The proof'."
-    relationship: "other"
+    id: "https://github.com/zblore/boxworld-composites-lean"
+    type: "repository"
+    location: "README.md, sections 'The statements' and 'The proof'; registered as Palomar PALOMAR-2026-12-07-000045."
+    relationship: "adapts"
     note: >-
-      The theorem and its proof are first presented here; there is no paper. The README states
-      the theorem and writes out the proof in the Lean's formulation (homogeneous coordinates,
-      linear bijections). An earlier written proof, for affine bijections of the normalised
-      states, was reviewed twice by two AI models before the Lean was written (see
-      review.notes); it is not published.
+      The author's earlier theorem and proof for the case where every system has two outcomes;
+      there is no paper. This repository adapts that proof to systems with any number K i >= 2
+      of outcomes: the tight-frame step and the Frobenius-norm argument carry over, the
+      coordinatewise bound is replaced by a joint bound on each pattern of coordinates, and the
+      two-outcome support lemma by a K-outcome one. The extension to more than two outcomes is
+      first presented in this repository, whose README states it and writes out the adapted
+      proof in the Lean's formulation (homogeneous coordinates, linear bijections). An earlier
+      written proof of the extension, for affine bijections of the normalised states, was
+      reviewed twice by two AI models before the Lean was written (see review.notes); it is not
+      published.
     author_endorsement: "participated"
   - title: "Open Quantum Problem 42: Reversible dynamics on composite systems"
     contributors:
