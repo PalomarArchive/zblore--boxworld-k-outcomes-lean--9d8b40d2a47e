@@ -1,0 +1,293 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Reversible maps of composites of boxworld systems with any number of outcomes (towards Open Quantum Problem 42)"
+  description: >-
+    A machine-checked proof of a theorem about composites of boxworld systems: system i has d i
+    >= 1 measurements, each with K i >= 2 outcomes, and its state space is a product of d i
+    simplices. Different systems may have different d i and K i. Take any set Omega of locally
+    tomographic states that contains the pure product states and is contained in the maximal
+    tensor product (the no-signalling polytope); no convexity, closedness or symmetry of Omega
+    is assumed. Then every linear bijection g with g(Omega) = Omega preserves the standard inner
+    product (in homogeneous coordinates built from the constant function 1 and a basis of
+    mean-zero outcome functions orthonormal for the uniform probability measure on each outcome
+    set), permutes the pure product states, permutes the product effects, and maps the maximal tensor
+    product onto itself. The same holds for every linear bijection g such that g and its inverse
+    send each pure product state into the maximal tensor product. So a reversible
+    transformation of any composite of these systems is a reversible transformation of
+    boxworld. With the known classification for boxworld (Gross, Mueller, Colbeck and Dahlsten
+    2010; Al-Safi and Short 2014), which is cited and not formalised, it follows that when
+    every system has at least two measurements no composite has a reversible transformation
+    other than a relabelling. This extends the author's two-outcome repository
+    (boxworld-composites-lean) to any number of outcomes. For the maximal composite itself, the
+    permutation of pure product states is already stated in Gross et al. 2010, Theorem 2; the
+    composites strictly between the minimal and maximal ones, for boxworld systems with more
+    than two outcomes, are listed as open on openquantumproblems.com (entry F12, catalogue data
+    read 12 December 2026). The proof: the pure product states form a tight frame; the maximal
+    tensor product lies in a ball that it touches only at the pure product states (a joint bound
+    on each pattern of coordinates); a Frobenius-norm identity for g and its inverse then gives
+    orthogonality; a support lemma for nonnegative functionals, by induction on the number of
+    systems, shows that product effects go to product effects. Searches on 6 and 12 December
+    2026 found no earlier statement of the theorem for the intermediate composites; that is a
+    search result, and no one working in the field has yet confirmed it. The theorem and proof
+    are first presented in this repository.
+  authors:
+    - "Zayn Blore"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Zayn Blore"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["quant-ph", "math.MG"]
+  msc2020: ["81P16", "52B15"]
+
+sources:
+  - title: "Reversible maps of composites of boxworld systems with any number of outcomes (this repository)"
+    authors:
+      - "Zayn Blore"
+    id: "https://github.com/zblore/boxworld-k-outcomes-lean"
+    type: "original-proof"
+    location: "README.md, sections 'The statements' and 'The proof'."
+    relationship: "other"
+    note: >-
+      The theorem and its proof are first presented here; there is no paper. The README states
+      the theorem and writes out the proof in the Lean's formulation (homogeneous coordinates,
+      linear bijections). An earlier written proof, for affine bijections of the normalised
+      states, was reviewed twice by two AI models before the Lean was written (see
+      review.notes); it is not published.
+    author_endorsement: "participated"
+  - title: "Open Quantum Problem 42: Reversible dynamics on composite systems"
+    contributors:
+      - name: "B. Dakić"
+        role: "listed contact"
+      - name: "M. Müller"
+        role: "listed contact"
+    id: "https://oqp.iqoqi.oeaw.ac.at/reversible-dynamics-on-composite-systems"
+    type: "other"
+    location: "IQOQI Vienna, Open Quantum Problems, Problem 42."
+    relationship: "background"
+    note: >-
+      The problem this bears on. The theorem shows, with the cited boxworld results, that for
+      boxworld systems with at least two measurements the premise of the conjecture (a
+      reversible transformation that creates correlations) holds in no composite. The
+      conjecture itself (embeddability in quantum theory) is not addressed.
+    author_endorsement: "not-contacted"
+  - title: "All reversible dynamics in maximally non-local theories are trivial"
+    authors:
+      - "D. Gross"
+      - "M. Müller"
+      - "R. Colbeck"
+      - "O. C. O. Dahlsten"
+    id: "https://arxiv.org/abs/0910.1840"
+    type: "paper"
+    location: "Phys. Rev. Lett. 104, 080402 (2010). Theorems 1 and 2."
+    relationship: "background"
+    note: >-
+      Theorem 1: the maximal composite of identical systems with at least two measurements has
+      only relabellings; cited for the step to 'relabelling', not formalised. Theorem 2: every
+      reversible transformation of the maximal composite maps pure product states to pure
+      product states, also with classical systems and with numbers of measurements and
+      outcomes varying between systems. That is the second conclusion of
+      prodStates_permuted for Omega the maximal tensor product; this repository proves it
+      independently and for every Omega in between.
+    author_endorsement: "not-contacted"
+  - title: "Reversible dynamics in strongly non-local Boxworld systems"
+    authors:
+      - "S. W. Al-Safi"
+      - "A. J. Short"
+    id: "https://arxiv.org/abs/1312.3931"
+    type: "paper"
+    location: "J. Phys. A: Math. Theor. 47, 325303 (2014). Theorem 2."
+    relationship: "background"
+    note: >-
+      The maximal composite of non-classical boxworld systems of different types, with any
+      numbers of measurements and outcomes, has only relabellings. Cited, not formalised.
+    author_endorsement: "not-contacted"
+  - title: "Entanglement is an inevitable feature of any non-classical theory"
+    authors:
+      - "J. G. Richens"
+      - "J. H. Selby"
+      - "S. W. Al-Safi"
+    id: "https://arxiv.org/abs/1610.00682"
+    type: "paper"
+    location: "Phys. Rev. Lett. 119, 080503 (2017); read as arXiv v1. Theorem 2."
+    relationship: "background"
+    note: >-
+      For the minimal composite, all locally reversible interactions (their Definition 4) are
+      trivial when the local state spaces have no classical direct-sum degrees of freedom. Not
+      a classification of all reversible transformations of a minimal composite.
+    author_endorsement: "not-contacted"
+  - title: "Reversibility and the structure of the local state space"
+    authors:
+      - "S. W. Al-Safi"
+      - "J. Richens"
+    id: "https://arxiv.org/abs/1508.03491"
+    type: "paper"
+    location: "arXiv:1508.03491. Theorem 2."
+    relationship: "background"
+    note: >-
+      In the maximal tensor product, a reducible factor can control a nonidentity local
+      reversible transformation of another factor.
+    author_endorsement: "not-contacted"
+  - title: "openquantumproblems.com, entry F12"
+    id: "https://openquantumproblems.com/p/F12"
+    type: "other"
+    location: "Catalogue data read 12 December 2026 (jpbruneton/open_quantum_problems, app/data/cat-foundations.js at commit a76caeeb)."
+    relationship: "background"
+    note: >-
+      Restates Problem 42 for irreducible local state spaces, records a claimed counterexample
+      to that restatement, and lists among the open cases 'composites strictly between the
+      minimal and maximal tensor products for local systems other than two-outcome boxworld
+      cubes (for example, boxworld systems with more than two outcomes, or regular polygons)'.
+    author_endorsement: "n/a"
+  - title: "Löwner-John ellipsoids"
+    authors:
+      - "M. Henk"
+    id: "https://ems.press/books/dms/251/4926"
+    type: "paper"
+    location: "Theorem 2.1 (John's theorem on the ellipsoid of least volume)."
+    relationship: "background"
+    note: >-
+      Step 1 of the proof is an instance of John's theorem. The Lean proves Step 1 by an
+      elementary Frobenius-norm computation and does not use John's theorem.
+    author_endorsement: "n/a"
+  - title: "Quantum Correlations in the Minimal Scenario"
+    authors:
+      - "T. P. Le"
+      - "C. Meroni"
+      - "B. Sturmfels"
+      - "R. F. Werner"
+      - "T. Ziegler"
+    id: "https://arxiv.org/abs/2111.06270"
+    type: "paper"
+    location: "Quantum 7, 947 (2023). Section 2.4, Proposition 6."
+    relationship: "background"
+    note: >-
+      With correlators only and marginals dropped, the two-party, two-setting, two-outcome
+      quantum set has 192 symmetries against 64 relabellings. A warning about scope: the
+      theorem here is for the full state space, with marginals.
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/zblore/boxworld-composites-lean"
+    relationship: "adapts"
+    note: >-
+      The author's repository for the two-outcome case (Palomar PALOMAR-2026-12-07-000045). This
+      repository follows its structure and proof, replacing the coordinatewise bound by a joint
+      bound on each pattern of coordinates and the two-outcome support lemma by a K-outcome
+      one. It does not import it.
+  - id: "https://github.com/leanprover-community/physlib"
+    relationship: "independent"
+    note: >-
+      Physlib has a general framework for probabilistic theories in the order-unit style. No
+      boxworld composite and no statement of this kind was found there (checked 6 December
+      2026). Not used here.
+
+status:
+  scope: >-
+    For finitely many boxworld systems, system i with d i >= 1 measurements of K i >= 2
+    outcomes each: every linear bijection g such that g and its inverse send each pure product
+    state into the maximal tensor product preserves the standard inner product, permutes the
+    pure product states, permutes the product effects prodEffect x s, and maps the maximal
+    tensor product onto itself; in particular this holds for every g with g(Omega) = Omega,
+    for any set Omega between the pure product states and the maximal tensor product. Not
+    covered: the step from there to 'g is a relabelling' when every system has at least two
+    measurements (cited from Gross et al. 2010 and Al-Safi and Short 2014, not formalised);
+    measurements with different numbers of outcomes within one system; other local state
+    spaces; embeddability in quantum theory, which is the conjecture of Problem 42; and the
+    converse (that every relabelling preserves a given composite).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+  notes: >-
+    The extension to more outcomes was sketched by a Claude Code agent (Claude Opus 5.5) in a
+    survey of the open problems on the IQOQI list on 12 December 2026. The written proof and
+    the Lean were done with Claude Code (Claude Opus 5.5) the same day. I chose the problem and
+    the scope.
+
+fidelity:
+  divergences: >-
+    None against the README, which states the theorem as the Lean does and writes out the same
+    proof strategy. Against the usual formulation: states are vectors in homogeneous
+    coordinates, with the normalisation as the coordinate at the empty index and the other
+    coordinates taken in the normalised Helmert basis of each outcome set, and reversible maps
+    are linear bijections of that space, where one would usually take affine bijections of the
+    normalised states. The two agree: an affine bijection extends to a linear one, and the
+    hypotheses force a linear bijection to preserve the normalisation coordinate and to fix the
+    centre (apply_none, apply_single_none in BoxworldK/Main.lean). Another orthonormal basis
+    changes the coordinates by an orthogonal map, so the choice of basis does not affect the
+    conclusions. 'Product effect' means one of the vectors prodEffect x s, a product of one
+    outcome effect per system; the conclusion about product effects makes no permutation claim
+    about products that contain a unit effect. maxTensor is defined by positivity of the
+    products of outcome effects; that this is the maximal tensor product (positivity of all
+    products of local functionals nonnegative on the local state spaces) is proved in
+    BoxworldK/Faithful.lean (mem_maxTensor_iff_forall_pos). That every normalised
+    no-signalling table arises from a vector is not formalised. The hypotheses that every
+    system has at least one measurement and at least one outcome are needed (audit/Control.lean,
+    hd_needed, zero_outcomes_fails); the formal theorems assume at least two outcomes per
+    system.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Zayn Blore"
+    - "Claude Fable 5.2, in a fresh context (AI-model review commissioned by the author, 12 December 2026)"
+    - "GPT-6 Astra (AI-model review commissioned by the author, 12 and 13 December 2026)"
+  notes: >-
+    The proof development has no sorry, admit or native_decide; the sorries in Challenge.lean
+    are Comparator's placeholders. audit/Axioms.lean enforces with #guard_msgs that all four
+    theorems use only propext, Classical.choice and Quot.sound. audit/Control.lean checks the
+    hypotheses and the definitions directly, without the theorems. The definitions block of
+    Challenge.lean is byte-identical to BoxworldK/Defs.lean, and the four statements in
+    Solution.lean are the Challenge's text. According to my review records, which are not
+    published: a written proof in the affine formulation was reviewed on 12 December 2026 by
+    Claude Fable 5.2 in a fresh context, and then by GPT-6 Astra with web access on a copy from
+    which every mention of the first reviewer had been removed. Each found the theorem and its
+    proof correct; their repairs were to remarks, citations and the description of numerical
+    checks, and Astra checked the cited theorems against arXiv. The Lean was then reviewed by
+    Claude Fable 5.2 in a fresh context (12 December) and by GPT-6 Astra with web access (13
+    December), which was told not to read the first review. Both found the statements faithful,
+    with no blocker and no change needed to a definition or a statement. Their findings were in
+    documentation and controls and were fixed: docstrings that overstated or left out
+    conditions, the scope of the cited results (including that Gross et al., Theorem 2, already
+    covers pure product states for the maximal composite), and missing controls (zero outcomes;
+    the necessity of the hypothesis on the inverse). The fixes were not reviewed again. Both
+    reviewers are AI models: one from the developer of the drafting model, in a fresh context,
+    one from a different developer. No person working in this field has reviewed the proof or
+    the searches. The reviews are not published.
+
+alignment:
+  namespace: "BoxworldK"
+  statements:
+    - source: "README, theorem: for any set Omega between the pure product states and the maximal tensor product and any linear bijection g with g(Omega) = Omega, g preserves the inner product, permutes the pure product states, permutes the product effects, and maps the maximal tensor product onto itself"
+      lean: "BoxworldK.reversible_map_of_composite"
+      module: "Solution"
+      status: "proved"
+    - source: "README, Step 1: if g and its inverse send each pure product state into the maximal tensor product, then g preserves the inner product and permutes the pure product states"
+      lean: "BoxworldK.prodStates_permuted"
+      module: "Solution"
+      status: "proved"
+    - source: "README, Step 2: under the same hypotheses g permutes the product effects"
+      lean: "BoxworldK.prodEffects_permuted"
+      module: "Solution"
+      status: "proved"
+    - source: "README, Step 3: under the same hypotheses g maps the maximal tensor product onto itself"
+      lean: "BoxworldK.maxTensor_preserved"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Thanks to the authors of Lean 4 and Mathlib.
