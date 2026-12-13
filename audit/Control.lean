@@ -6,11 +6,13 @@ Authors: Zayn Blore
 module
 
 public import BoxworldK
+public import Solution
 
 /-!
 # Controls
 
-Direct checks of the definitions and of the hypotheses of the theorems, not using the theorems.
+Direct checks of the definitions and of the hypotheses of the theorems. Only `cyclic_permutes`
+uses the theorems; every other check is proved without them.
 
 * `hypotheses_id_maxTensor`, `hypotheses_id_range`: for every `d` and every `K` with at least one
   outcome per system, the hypotheses of `reversible_map_of_composite` on `Ω` and `g` are met by
@@ -21,7 +23,8 @@ Direct checks of the definitions and of the hypotheses of the theorems, not usin
   tight frame of pure product states (`frameMat`), which sends every pure product state to a pure
   product state. `cyclic_hypotheses`: the cyclic permutation of the outcomes of one measurement of
   one system gives such a map that is not the identity. So the hypotheses of the theorems are met
-  by maps other than the identity.
+  by maps other than the identity. `cyclic_permutes` applies `prodStates_permuted` and
+  `prodEffects_permuted` to that map, as an end-to-end use of the statements.
 * `hd_needed`, `hd_needed_example`: if some system has no measurement and there is an index other
   than the all-`none` one (some system has a measurement and at least two outcomes), doubling every coordinate other than the normalisation satisfies the two
   inclusion hypotheses and does not preserve the inner product. The example has two outcomes per
@@ -30,7 +33,9 @@ Direct checks of the definitions and of the hypotheses of the theorems, not usin
   definition of `maxTensor` when there is no joint setting, not a failure of the mathematics for a
   one-point system.
 * `zero_outcomes_fails`: with a system that has a measurement and no outcome, the hypotheses are
-  empty and the first conclusion fails, so `K i = 0` must be excluded.
+  empty and the first conclusion fails, so `K i = 0` must be excluded. `K i = 1` is not known to
+  fail: a one-outcome system is a one-point factor and can be omitted mathematically; that
+  reduction is not formalised here, and the theorems assume `2 ≤ K i`.
 * `shrinkMap`, `h₂_needed`, `h₂_needed_example`: with positive outcome counts, the contraction
   towards the centre sends every pure product state into the maximal tensor product. If there is a
   coordinate other than the normalisation coordinate, it does not preserve the inner product; the
@@ -214,6 +219,20 @@ theorem cyclic_hypotheses (hK : ∀ i, 2 ≤ K i) (i : Fin N) (z : Fin (d i)) :
   have h1 : cycOne (K := K) i z i z = finRotate (K i) := by simp [cycOne]
   rw [h1]
   exact (isCycle_finRotate_of_le (hK i)).ne_one
+
+/-- **The theorems applied to a map other than the identity.** For the cyclic permutation of the
+outcomes of one measurement, `prodStates_permuted` and `prodEffects_permuted` give a permutation
+of the pure product states and a permutation of the product effects. -/
+theorem cyclic_permutes (hd : ∀ i, 0 < d i) (hK : ∀ i, 2 ≤ K i) (i : Fin N) (z : Fin (d i)) :
+    (∃ π : Equiv.Perm (Det d K), ∀ a : Det d K,
+      relabelMap (pos_of_two_le hK) (cycOne i z) (prodState a) = prodState (π a)) ∧
+    ∃ σ : Equiv.Perm (Setting d × Outcome K),
+      ∀ (x : Setting d) (s : Outcome K) (y : Idx d K → ℝ),
+        prodEffect x s ⬝ᵥ (relabelMap (pos_of_two_le hK) (cycOne i z)).symm y =
+          prodEffect (σ (x, s)).1 (σ (x, s)).2 ⬝ᵥ y :=
+  ⟨(prodStates_permuted d K hd hK _ (cyclic_hypotheses hK i z).1
+      (cyclic_hypotheses hK i z).2.1).2,
+    prodEffects_permuted d K hd hK _ (cyclic_hypotheses hK i z).1 (cyclic_hypotheses hK i z).2.1⟩
 
 /-! ### The hypothesis that every system has a measurement -/
 
@@ -543,3 +562,68 @@ theorem h₂_needed_example :
   simp at h1
 
 end BoxworldK.Control
+
+/-! ### Axioms of the controls
+
+The controls are private to this file, so Lean prints their names with the prefix
+`_private.audit.Control.0`. Each uses only the three standard axioms. -/
+
+/--
+info: '_private.audit.Control.0.BoxworldK.Control.hypotheses_id_maxTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BoxworldK.Control.hypotheses_id_maxTensor
+
+/--
+info: '_private.audit.Control.0.BoxworldK.Control.hypotheses_id_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BoxworldK.Control.hypotheses_id_range
+
+/--
+info: '_private.audit.Control.0.BoxworldK.Control.cyclic_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BoxworldK.Control.cyclic_hypotheses
+
+/--
+info: '_private.audit.Control.0.BoxworldK.Control.cyclic_permutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BoxworldK.Control.cyclic_permutes
+
+/--
+info: '_private.audit.Control.0.BoxworldK.Control.hd_needed_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BoxworldK.Control.hd_needed_example
+
+/--
+info: '_private.audit.Control.0.BoxworldK.Control.zero_outcomes_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BoxworldK.Control.zero_outcomes_fails
+
+/--
+info: '_private.audit.Control.0.BoxworldK.Control.h₂_needed_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BoxworldK.Control.h₂_needed_example
+
+/--
+info: '_private.audit.Control.0.BoxworldK.Control.pr3_mem_maxTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BoxworldK.Control.pr3_mem_maxTensor
+
+/--
+info: '_private.audit.Control.0.BoxworldK.Control.pr3_not_mem_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BoxworldK.Control.pr3_not_mem_convexHull
+
+/--
+info: '_private.audit.Control.0.BoxworldK.Control.hypotheses_with_pr3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BoxworldK.Control.hypotheses_with_pr3

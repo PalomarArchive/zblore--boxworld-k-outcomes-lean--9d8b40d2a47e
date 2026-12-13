@@ -250,7 +250,8 @@ review:
     The proof development has no sorry, admit or native_decide; the sorries in Challenge.lean
     are Comparator's placeholders. audit/Axioms.lean enforces with #guard_msgs that all four
     theorems use only propext, Classical.choice and Quot.sound. audit/Control.lean checks the
-    hypotheses and the definitions directly, without the theorems. The definitions block of
+    hypotheses and the definitions directly, without the theorems except for one end-to-end
+    example, and guards the axioms of the controls in the same way. The definitions block of
     Challenge.lean is byte-identical to BoxworldK/Defs.lean, and the four statements in
     Solution.lean are the Challenge's text. According to my review records, which are not
     published: a written proof in the affine formulation was reviewed on 12 December 2026 by
