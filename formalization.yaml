@@ -91,16 +91,30 @@ sources:
       - "O. C. O. Dahlsten"
     id: "https://arxiv.org/abs/0910.1840"
     type: "paper"
-    location: "Phys. Rev. Lett. 104, 080402 (2010). Theorems 1 and 2."
+    location: "Phys. Rev. Lett. 104, 080402 (2010). Theorem 2."
+    relationship: "independently-proves"
+    note: >-
+      Theorem 2: every reversible transformation of the maximal composite maps pure product
+      states to pure product states, also with classical systems and with numbers of
+      measurements and outcomes varying between systems. That is the second conclusion of
+      prodStates_permuted for Omega the maximal tensor product. This repository proves it
+      without using that proof, and for every Omega between the pure product states and the
+      maximal tensor product. Theorem 1 of the same paper is listed separately, as background.
+    author_endorsement: "not-contacted"
+  - title: "All reversible dynamics in maximally non-local theories are trivial"
+    authors:
+      - "D. Gross"
+      - "M. Müller"
+      - "R. Colbeck"
+      - "O. C. O. Dahlsten"
+    id: "https://arxiv.org/abs/0910.1840"
+    type: "paper"
+    location: "Phys. Rev. Lett. 104, 080402 (2010). Theorem 1."
     relationship: "background"
     note: >-
       Theorem 1: the maximal composite of identical systems with at least two measurements has
-      only relabellings; cited for the step to 'relabelling', not formalised. Theorem 2: every
-      reversible transformation of the maximal composite maps pure product states to pure
-      product states, also with classical systems and with numbers of measurements and
-      outcomes varying between systems. That is the second conclusion of
-      prodStates_permuted for Omega the maximal tensor product; this repository proves it
-      independently and for every Omega in between.
+      only relabellings. Cited for the step to 'relabelling', not formalised. Theorem 2 of the
+      same paper is listed separately, as independently proved here.
     author_endorsement: "not-contacted"
   - title: "Reversible dynamics in strongly non-local Boxworld systems"
     authors:
